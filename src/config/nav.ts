@@ -1,0 +1,20 @@
+import { HomeIcon, SettingsIcon } from "@/components/ui/Icons";
+
+// Sidebar: only pages that exist. Add batches, classes, students here as they are built.
+export const panelNav = [
+  { label: "Dashboard", href: "/", icon: HomeIcon },
+  { label: "Settings", href: "/settings", icon: SettingsIcon },
+] as const;
+
+type NavItem = (typeof panelNav)[number];
+
+/** The nav item for the current path (longest match wins; "/" only matches itself). */
+export function activeNavItem(pathname: string): NavItem | undefined {
+  return [...panelNav]
+    .sort((a, b) => b.href.length - a.href.length)
+    .find((item) => pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`)));
+}
+
+export function pageTitle(pathname: string): string {
+  return activeNavItem(pathname)?.label ?? "Dashboard";
+}
