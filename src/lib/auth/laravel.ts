@@ -93,3 +93,19 @@ export function describeDevice(userAgent: string | null): { device_name: string;
             : "Unknown";
   return { device_name: `${browser} on ${platform}`, browser, platform };
 }
+
+/**
+ * GET a private file (their own ID scan, a support attachment) as the signed-in instructor: Laravel's raw
+ * response, so the route handler can pass the bytes on. null when the API can't be reached.
+ */
+export async function instructorFile(path: string, token: string): Promise<globalThis.Response | null> {
+  try {
+    return await fetch(`${API_URL}/api/v1/instructor${path}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch {
+    return null;
+  }
+}

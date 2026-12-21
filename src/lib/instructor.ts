@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { TOKEN_COOKIE } from "./auth/cookies";
 import { instructorApi } from "./auth/laravel";
 import type { Device } from "@/types/instructor";
+import type { ProfileData } from "@/types/profile";
 
 /**
  * GET /api/v1/instructor{path} as the signed-in instructor.
@@ -22,3 +23,6 @@ async function get<T>(path: string): Promise<T | null> {
 export async function getDevices() {
   return (await get<{ data: Device[] }>("/devices"))?.data ?? null;
 }
+/** The profile page: address, professional details, ID and where payouts go. */
+export const getProfileDetails = () => get<ProfileData>("/details");
+
