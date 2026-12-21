@@ -6,6 +6,7 @@ import { instructorApi } from "./auth/laravel";
 import type { Device } from "@/types/instructor";
 import type { NotificationPage } from "@/types/notification";
 import type { ProfileData } from "@/types/profile";
+import type { SupportTicketDetail, TicketPage } from "@/types/support";
 
 /**
  * GET /api/v1/instructor{path} as the signed-in instructor.
@@ -31,3 +32,19 @@ export const getNotifications = () => get<NotificationPage>("/notifications?page
 /** The profile page: address, professional details, ID and where payouts go. */
 export const getProfileDetails = () => get<ProfileData>("/details");
 
+/** Support: their tickets, newest activity first (`next_page` = older ones). */
+export const getTickets = (page: number) => get<TicketPage>(`/support/tickets?page=${page}`);
+
+/**
+ * One of their tickets by number (opening it marks support's replies read).
+ * "missing" = not theirs / no such ticket (the page shows 404); null = Laravel down.
+ */
+export async function getTicket(ticketNo: string): Promise<SupportTicketDetail | "missing" | null> {
+  const token = (await cookies()).get(TOKEN_COOKIE)?.value;
+  if (!token) redirect("/login");
+
+  const res = await instructorApi(`/support/tickets/${encodeURIComponent(ticketNo)}`, { method: "GET", token });
+  if (res.status === 401 || res.status === 403) redirect("/api/auth/expired");
+  if (res.status === 404) return "missing";
+  return res.status === 200 ? (res.data.data as SupportTicketDetail) : null;
+}

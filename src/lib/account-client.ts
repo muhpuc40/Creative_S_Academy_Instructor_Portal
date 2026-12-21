@@ -1,6 +1,11 @@
 // Browser side of Settings: talks only to this site's /api/account/* route handlers.
 import { readResult, type PostResult } from "./auth/client";
 
+/** A field's first error, also for list fields (attachments.0 -> attachments). */
+export function fieldError(errors: Record<string, string>, key: string): string | undefined {
+  return errors[key] ?? Object.entries(errors).find(([field]) => field.startsWith(`${key}.`))?.[1];
+}
+
 /** Sends to /api/account/{path}. A JSON object is sent as JSON, FormData as multipart. An ended session goes to /login. */
 export async function sendAccount<T>(path: string, method: "POST" | "PUT", body: Record<string, unknown> | FormData): Promise<PostResult<T>> {
   try {

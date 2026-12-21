@@ -1,7 +1,7 @@
-// Server only: the /api/account/* route handlers (Settings) pass the instructor's request on to Laravel.
+// Server only: the /api/account/* (Settings) and /api/notifications route handlers pass the instructor's request on to Laravel.
 import { cookies } from "next/headers";
 import { TOKEN_COOKIE } from "./auth/cookies";
-import { instructorApi } from "./auth/laravel";
+import { instructorApi, instructorFile } from "./auth/laravel";
 import { errorResponse, fromOtherSite } from "./auth/respond";
 
 /**
@@ -23,4 +23,18 @@ export async function forwardToLaravel(
     return Response.json({ message: "Your session has ended. Please log in again.", expired: true }, { status: 401 });
   }
   return res.status >= 200 && res.status < 300 ? Response.json(res.data) : errorResponse(res);
+}
+
+/** A private file (a support attachment) as the signed-in instructor: the bytes passed on, or 404. Same as the student site. */
+export async function forwardFile(path: string): Promise<Response> {
+  const token = (await cookies()).get(TOKEN_COOKIE)?.value;
+  const res = token ? await instructorFile(path, token) : null;
+  if (!res || !res.ok || !res.body) return new Response("Not found.", { status: 404 });
+
+  const headers = new Headers({ "X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=3600" });
+  for (const name of ["content-type", "content-length", "content-disposition"]) {
+    const value = res.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  return new Response(res.body, { status: 200, headers });
 }

@@ -18,4 +18,8 @@ export const routes = {
   forgotPassword: "/forgot-password",
   settings: "/settings",
   profile: "/profile",
+  support: "/support",
+  newTicket: "/support/new",
+  /** A support ticket's page, by its number: /support/TKT-2612-0001 */
+  ticket: (ticketNo: string) => `/support/${encodeURIComponent(ticketNo)}`,
 } as const;
