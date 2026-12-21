@@ -1,8 +1,10 @@
-import { HomeIcon, SettingsIcon } from "@/components/ui/Icons";
+import { ChatIcon, HomeIcon, SettingsIcon, UserIcon } from "@/components/ui/Icons";
 
 // Sidebar: only pages that exist. Add batches, classes, students here as they are built.
 export const panelNav = [
   { label: "Dashboard", href: "/", icon: HomeIcon },
+  { label: "My Profile", href: "/profile", icon: UserIcon },
+  { label: "Support", href: "/support", icon: ChatIcon },
   { label: "Settings", href: "/settings", icon: SettingsIcon },
 ] as const;
 
