@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoadError, PageTitle } from "@/components/panel/PageTitle";
 import { LinkButton } from "@/components/ui/Button";
-import { ClockIcon } from "@/components/ui/Icons";
+import { ClockIcon, LockIcon, UserIcon } from "@/components/ui/Icons";
 import { routes } from "@/config/site";
 import { getMe, type Me } from "@/lib/auth/session";
-import { firstName } from "@/lib/format";
+import { cn, firstName } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -25,19 +25,50 @@ async function Dashboard() {
   return (
     <div className="space-y-6">
       <PageTitle title={`Hi, ${firstName(me.instructor.name)}`} subtitle="Your instructor account at a glance." />
+      {!me.profileComplete && <ProfileNotice />}
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <ProfileSummary me={me} />
-        <section className="flex gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-soft text-brand-purple">
-            <ClockIcon className="size-5" />
-          </span>
-          <div>
-            <h3 className="font-semibold text-ink">Your batches</h3>
-            <p className="mt-1 text-sm text-muted">An admin assigns you to batches. Once assigned, your batches, classes and students show up here.</p>
-          </div>
-        </section>
+        <StatusCard approval={me.approval} />
       </div>
     </div>
+  );
+}
+
+const STATUS = {
+  pending: {
+    icon: ClockIcon,
+    tone: "bg-amber-50 text-amber-700",
+    title: "Your account is under review",
+    text: "We check every new instructor. Once you're approved, we'll email you and an admin can assign you to batches.",
+  },
+  rejected: {
+    icon: LockIcon,
+    tone: "bg-red-50 text-red-600",
+    title: "Your sign-up wasn't approved",
+    text: "If you think this is a mistake, please contact us.",
+  },
+  approved: {
+    icon: ClockIcon,
+    tone: "bg-soft text-brand-purple",
+    title: "Your batches",
+    text: "An admin assigns you to batches. Once assigned, your batches, classes and students show up here.",
+  },
+} as const;
+
+/** Waiting for an admin, not approved, or (approved) where the batches will show. */
+function StatusCard({ approval }: { approval: Me["approval"] }) {
+  const status = STATUS[approval];
+  const Icon = status.icon;
+  return (
+    <section className="flex gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
+      <span className={cn("grid size-10 shrink-0 place-items-center rounded-full", status.tone)}>
+        <Icon className="size-5" />
+      </span>
+      <div>
+        <h3 className="font-semibold text-ink">{status.title}</h3>
+        <p className="mt-1 text-sm text-muted">{status.text}</p>
+      </div>
+    </section>
   );
 }
 
@@ -62,7 +93,25 @@ function ProfileSummary({ me }: { me: Me }) {
         {missing ? "Students see your name, photo and title on your batches. Add what's missing in Settings." : "This is how students see you on your batches."}
       </p>
       <LinkButton href={routes.settings} variant={missing ? "primary" : "outline"} size="sm" className="mt-4">
-        {missing ? "Complete your profile" : "Edit profile"}
+        {missing ? "Add in Settings" : "Edit profile"}
+      </LinkButton>
+    </section>
+  );
+}
+
+/** Until the profile page is filled in: payouts need it. */
+function ProfileNotice() {
+  return (
+    <section className="flex flex-wrap items-center gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-amber-700">
+        <UserIcon className="size-5" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <h3 className="font-semibold text-ink">Complete your profile</h3>
+        <p className="mt-1 text-sm text-muted">Add your address, your work, your ID and where we should send your money. You need it to get paid.</p>
+      </div>
+      <LinkButton href={routes.profile} size="sm">
+        Complete profile
       </LinkButton>
     </section>
   );
