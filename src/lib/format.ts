@@ -7,9 +7,29 @@ export function firstName(name: string | null | undefined): string {
   return (name ?? "").trim().split(/\s+/)[0] ?? "";
 }
 
+/** 1500 -> "৳1,500.00", 12.5 -> "৳12.50": always 2 decimals, as stored (the same as the admin panel). */
+export function taka(amount: number): string {
+  return `৳${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+/** 1 -> "1st", 2 -> "2nd", 10 -> "10th", 22 -> "22nd" */
+export function ordinal(n: number): string {
+  const tens = n % 100;
+  if (tens >= 11 && tens <= 13) return `${n}th`;
+  return `${n}${({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th"}`;
+}
+
 /** "2026-12-06T10:00:00+06:00" -> "6 Dec 2026" ("6 Dec" without the year) */
 export function shortDate(iso: string, withYear = true): string {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: withYear ? "numeric" : undefined, timeZone: "Asia/Dhaka" });
+}
+
+/** "2026-12-06T14:41:00+06:00" -> "6 Dec, 2:41 PM" (Dhaka time) */
+export function dateTime(iso: string): string {
+  const d = new Date(iso);
+  const day = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Dhaka" });
+  const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Dhaka" });
+  return `${day}, ${time}`;
 }
 
 /** "just now", "5 minutes ago", "2 hours ago", "3 days ago", then the date. */
