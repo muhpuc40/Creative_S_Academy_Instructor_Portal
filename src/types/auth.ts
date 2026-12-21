@@ -13,6 +13,9 @@ export type Instructor = {
 /** Shown to students on the instructor's batches (title), and kept for the profile (bio). */
 export type InstructorProfile = { designation: string | null; bio: string | null };
 
+/** A new instructor waits for an admin (pending) until approved or rejected. */
+export type Approval = "pending" | "approved" | "rejected";
+
 /** Where the one-time code can be sent ("masked" = email/phone with the middle hidden). */
 export type CodeOption = { channel: "email" | "sms"; masked: string };
 
