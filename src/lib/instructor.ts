@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { TOKEN_COOKIE } from "./auth/cookies";
 import { instructorApi } from "./auth/laravel";
 import type { Device } from "@/types/instructor";
+import type { NotificationPage } from "@/types/notification";
 import type { ProfileData } from "@/types/profile";
 
 /**
@@ -23,6 +24,10 @@ async function get<T>(path: string): Promise<T | null> {
 export async function getDevices() {
   return (await get<{ data: Device[] }>("/devices"))?.data ?? null;
 }
+
+/** First page of the notification bell (the /notifications page). */
+export const getNotifications = () => get<NotificationPage>("/notifications?page=1");
+
 /** The profile page: address, professional details, ID and where payouts go. */
 export const getProfileDetails = () => get<ProfileData>("/details");
 

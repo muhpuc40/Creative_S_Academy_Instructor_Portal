@@ -12,7 +12,7 @@ import { errorResponse, fromOtherSite } from "./auth/respond";
 export async function forwardToLaravel(
   request: Request,
   path: string,
-  payload: { method?: "POST" | "PUT"; body?: Record<string, unknown>; form?: FormData },
+  payload: { method?: "GET" | "POST" | "PUT"; body?: Record<string, unknown>; form?: FormData },
 ): Promise<Response> {
   const blocked = fromOtherSite(request);
   if (blocked) return blocked;

@@ -15,6 +15,9 @@ export function activeNavItem(pathname: string): NavItem | undefined {
     .find((item) => pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`)));
 }
 
+/** Pages reached from the topbar, not the sidebar. */
+const otherTitles: Record<string, string> = { "/notifications": "Notifications" };
+
 export function pageTitle(pathname: string): string {
-  return activeNavItem(pathname)?.label ?? "Dashboard";
+  return activeNavItem(pathname)?.label ?? otherTitles[pathname] ?? "Dashboard";
 }
