@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { PageScrollbar } from "@/components/shared/PageScrollbar";
 import { useOverlay } from "@/hooks/useOverlay";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
@@ -15,9 +16,11 @@ export function PanelShell({ account, children }: { account: React.ReactNode; ch
     <>
       <Sidebar open={menuOpen} onClose={closeMenu} />
       <Topbar onMenu={() => setMenuOpen(true)} account={account} />
-      <div className="pt-16 lg:pl-64">
+      {/* same scroll setup as the student panel: the page scrolls behind the fixed topbar (64px) */}
+      <div id="page-scroll" className="page-scroll pt-16 [--nav-h:4rem] lg:pl-64">
         <main className="p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
+      <PageScrollbar />
     </>
   );
 }

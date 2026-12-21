@@ -27,6 +27,72 @@
   background-image: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-purple) 100%);
 }
 
+/* Thinner scrollbar for small scroll boxes (menus, dropdowns, drawers). Same as the student panel. */
+/* a row that scrolls sideways with no bar (the dashboard course carousel has arrows) */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-slim {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* ---- Scrollbar: simple, just a brand purple thumb on no background (same as the website and student panel) ----
+   Chrome, Edge, Safari use ::-webkit-scrollbar; Firefox uses scrollbar-color. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: var(--color-brand-purple);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-brand-purple) transparent;
+  }
+}
+
+/* ---- Page scroll area (same as the student panel) ----
+   The panel page scrolls inside .page-scroll (the whole screen, behind the fixed topbar) instead of
+   the window. Its native scrollbar is hidden and <PageScrollbar> draws a thumb that floats over the
+   page instead: no strip beside the content, and the thumb starts under the topbar.
+   --nav-h = the topbar's height (PanelShell sets it: h-16 = 4rem). Registered as a length, so
+   scripts read it in px (PageScrollbar). */
+@property --nav-h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.page-scroll {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  /* anchor links land below the topbar */
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  scrollbar-width: none;
+}
+.page-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   @apply bg-[#f6f5fa] font-sans text-ink antialiased;
 }
