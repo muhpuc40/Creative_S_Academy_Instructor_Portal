@@ -6,6 +6,7 @@ import { instructorApi } from "./auth/laravel";
 import type { Device } from "@/types/instructor";
 import type { Earnings } from "@/types/earning";
 import type { NotificationPage } from "@/types/notification";
+import type { Payouts } from "@/types/payout";
 import type { ProfileData } from "@/types/profile";
 import type { SupportTicketDetail, TicketPage } from "@/types/support";
 
@@ -35,6 +36,10 @@ export const getProfileDetails = () => get<ProfileData>("/details");
 
 /** The Earnings page: their share of each batch settlement, newest first, and their balance. */
 export const getEarnings = (page: number) => get<Earnings>(`/batch-earnings?page=${page}`);
+
+/** The Payouts page: balance, rules, whether they can ask now, where the money goes, and their requests. */
+export const getPayouts = (page: number) => get<Payouts>(`/payouts?page=${page}`);
+
 /** Support: their tickets, newest activity first (`next_page` = older ones). */
 export const getTickets = (page: number) => get<TicketPage>(`/support/tickets?page=${page}`);
 
