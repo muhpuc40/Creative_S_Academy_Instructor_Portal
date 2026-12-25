@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { TOKEN_COOKIE } from "./auth/cookies";
 import { instructorApi } from "./auth/laravel";
 import type { Device } from "@/types/instructor";
+import type { Earnings } from "@/types/earning";
 import type { NotificationPage } from "@/types/notification";
 import type { ProfileData } from "@/types/profile";
 import type { SupportTicketDetail, TicketPage } from "@/types/support";
@@ -32,6 +33,8 @@ export const getNotifications = () => get<NotificationPage>("/notifications?page
 /** The profile page: address, professional details, ID and where payouts go. */
 export const getProfileDetails = () => get<ProfileData>("/details");
 
+/** The Earnings page: their share of each batch settlement, newest first, and their balance. */
+export const getEarnings = (page: number) => get<Earnings>(`/batch-earnings?page=${page}`);
 /** Support: their tickets, newest activity first (`next_page` = older ones). */
 export const getTickets = (page: number) => get<TicketPage>(`/support/tickets?page=${page}`);
 
