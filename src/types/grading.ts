@@ -52,3 +52,32 @@ export type GradingPage = {
   meta: { current_page: number; last_page: number; total: number };
 };
 
+export type AttendanceStatus = "present" | "late" | "excused" | "absent";
+
+export type AttendancePage = {
+  class: {
+    id: number;
+    title: string | null;
+    module: string | null;
+    batch: { code: string; name: string; course: string | null };
+    starts_at: string;
+    ends_at: string;
+    status: "scheduled" | "held" | "cancelled" | "rescheduled";
+    /** present / late / absent can be marked from now on */
+    started: boolean;
+    /** no mark = absent from now on */
+    ended: boolean;
+  };
+  counts: Record<AttendanceStatus, number> & { no_record: number; students: number };
+  data: {
+    enrollment_id: number;
+    name: string;
+    /** null = no mark yet */
+    status: AttendanceStatus | null;
+    first_joined_at: string | null;
+    join_count: number;
+    /** "Join link" or "Name (Instructor)" */
+    recorded_by: string | null;
+  }[];
+  meta: { current_page: number; last_page: number; total: number };
+};

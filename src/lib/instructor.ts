@@ -109,3 +109,6 @@ export const getExamGrading = (id: string, filter: string, search: string, page:
 export const getAssignmentGrading = (id: string, filter: string, search: string, page: number) =>
   find<GradingPage>(`/assignments/${encodeURIComponent(id)}?${listQuery(filter, search, page)}`);
 
+/** Attendance of their own live class: every student with their mark (50 a page). */
+export const getClassAttendance = (id: string, filter: string, search: string, page: number) =>
+  find<AttendancePage>(`/classes/${encodeURIComponent(id)}/attendance?${listQuery(filter, search, page)}`);
