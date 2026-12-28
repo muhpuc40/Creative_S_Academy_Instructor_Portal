@@ -7,7 +7,7 @@ export function fieldError(errors: Record<string, string>, key: string): string 
 }
 
 /** Sends to /api/account/{path}. A JSON object is sent as JSON, FormData as multipart. An ended session goes to /login. */
-export async function sendAccount<T>(path: string, method: "POST" | "PUT", body: Record<string, unknown> | FormData): Promise<PostResult<T>> {
+export async function sendAccount<T>(path: string, method: "POST" | "PUT" | "PATCH" | "DELETE", body: Record<string, unknown> | FormData = {}): Promise<PostResult<T>> {
   try {
     const res = await fetch(`/api/account/${path}`, {
       method,

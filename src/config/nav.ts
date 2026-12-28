@@ -15,6 +15,8 @@ type NavItem = (typeof panelNav)[number];
 
 /** The nav item for the current path (longest match wins; "/" only matches itself). */
 export function activeNavItem(pathname: string): NavItem | undefined {
+  // an exam's / assignment's grading page and a class's attendance belong to My Batches
+  if (/^\/(exams|assignments|attendance)\/\d+/.test(pathname)) pathname = "/batches/grading";
   return [...panelNav]
     .sort((a, b) => b.href.length - a.href.length)
     .find((item) => pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`)));

@@ -5,7 +5,7 @@ const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000").rep
 export type LaravelResponse = { status: number; data: Record<string, unknown> };
 
 type Options = {
-  method?: "GET" | "POST" | "PUT";
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: Record<string, unknown>;
   /** multipart (a photo upload); sent as is, instead of `body` */
   form?: FormData;
@@ -14,7 +14,7 @@ type Options = {
   from?: Request;
 };
 
-/** POST/GET/PUT /api/v1/instructor{path}. Never throws: an unreachable API comes back as status 503. */
+/** GET/POST/PUT/PATCH/DELETE /api/v1/instructor{path}. Never throws: an unreachable API comes back as status 503. */
 export async function instructorApi(path: string, { method = "POST", body, form, token, from }: Options = {}): Promise<LaravelResponse> {
   const headers: Record<string, string> = { Accept: "application/json" };
   if (body && !form) headers["Content-Type"] = "application/json"; // FormData sets its own multipart boundary

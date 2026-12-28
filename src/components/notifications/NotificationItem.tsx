@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BellIcon, ChatIcon, CheckIcon, CloseIcon, LockIcon, UserIcon } from "@/components/ui/Icons";
+import { BellIcon, ChatIcon, CheckIcon, CloseIcon, FileIcon, LockIcon, UserIcon } from "@/components/ui/Icons";
 import { cn, timeAgo } from "@/lib/format";
 import type { PanelNotification } from "@/types/notification";
 
@@ -20,6 +20,7 @@ const LOOKS: Record<string, Look> = {
   suspended: { icon: LockIcon, tone: warn },
   reactivated: { icon: CheckIcon, tone: good },
   support_replied: { icon: ChatIcon, tone: info },
+  grading_assigned: { icon: FileIcon, tone: info },
 };
 
 /** Only a path in this panel; anything else opens the notifications page. */

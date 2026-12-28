@@ -5,6 +5,7 @@ import { cache } from "react";
 import { TOKEN_COOKIE } from "./auth/cookies";
 import { instructorApi } from "./auth/laravel";
 import type { AssignmentRow, BatchList, BatchOverview, ClassRow, ExamRow, Fund, FundPaymentPage, MyClasses, StudentPage } from "@/types/batch";
+import type { AttendancePage, GradingPage } from "@/types/grading";
 import type { Device } from "@/types/instructor";
 import type { Earnings } from "@/types/earning";
 import type { NotificationPage } from "@/types/notification";
@@ -98,4 +99,13 @@ export const getBatchFundPayments = (code: string, page: number) => find<FundPay
 
 /** My Classes: upcoming (all) and past (20 a page). */
 export const getMyClasses = (page: number) => find<MyClasses>(`/classes?page=${page}`);
+
+const listQuery = (filter: string, search: string, page: number) =>
+  new URLSearchParams({ ...(filter !== "all" ? { filter } : {}), ...(search ? { search } : {}), ...(page > 1 ? { page: String(page) } : {}) }).toString();
+
+/** Grading an exam / assignment the admin gave them: its details and every student's answer (50 a page). */
+export const getExamGrading = (id: string, filter: string, search: string, page: number) =>
+  find<GradingPage>(`/exams/${encodeURIComponent(id)}?${listQuery(filter, search, page)}`);
+export const getAssignmentGrading = (id: string, filter: string, search: string, page: number) =>
+  find<GradingPage>(`/assignments/${encodeURIComponent(id)}?${listQuery(filter, search, page)}`);
 
