@@ -1,8 +1,10 @@
 // Server only. Reads for the panel pages, with the instructor's token from the cookie.
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { TOKEN_COOKIE } from "./auth/cookies";
 import { instructorApi } from "./auth/laravel";
+import type { AssignmentRow, BatchList, BatchOverview, ClassRow, ExamRow, Fund, FundPaymentPage, MyClasses, StudentPage } from "@/types/batch";
 import type { Device } from "@/types/instructor";
 import type { Earnings } from "@/types/earning";
 import type { NotificationPage } from "@/types/notification";
@@ -56,3 +58,44 @@ export async function getTicket(ticketNo: string): Promise<SupportTicketDetail |
   if (res.status === 404) return "missing";
   return res.status === 200 ? (res.data.data as SupportTicketDetail) : null;
 }
+
+/**
+ * A read of one of their batches (or its tabs). "missing" = not theirs / no such batch (the page shows 404);
+ * null = Laravel down or not approved (the batch layout shows why). Only 401 signs them out.
+ */
+async function find<T>(path: string): Promise<T | "missing" | null> {
+  const token = (await cookies()).get(TOKEN_COOKIE)?.value;
+  if (!token) redirect("/login");
+
+  const res = await instructorApi(path, { method: "GET", token });
+  if (res.status === 401) redirect("/api/auth/expired");
+  if (res.status === 404) return "missing";
+  return res.status === 200 ? (res.data as T) : null;
+}
+
+const batchPath = (code: string, tab = "") => `/batches/${encodeURIComponent(code)}${tab}`;
+
+/** My Batches: the batches they lead, teach in or grade in. */
+export const getBatches = () => find<BatchList>("/batches");
+
+/** A batch's Overview (also the header of every tab: cached for one page load). */
+export const getBatch = cache(async (code: string) => {
+  const res = await find<{ data: BatchOverview }>(batchPath(code));
+  return res === "missing" || res === null ? res : res.data;
+});
+
+export const getBatchClasses = (code: string) => find<{ data: ClassRow[] }>(batchPath(code, "/classes"));
+export const getBatchExams = (code: string) => find<{ data: ExamRow[] }>(batchPath(code, "/exams"));
+export const getBatchAssignments = (code: string) => find<{ data: AssignmentRow[] }>(batchPath(code, "/assignments"));
+
+/** Students tab: names and counts, 25 a page, ?search= by name. */
+export const getBatchStudents = (code: string, page: number, search: string) =>
+  find<StudentPage>(batchPath(code, `/students?${new URLSearchParams({ page: String(page), ...(search ? { search } : {}) })}`));
+
+/** Instructor fund tab: the 4 cards + every settlement, and the payments into the fund (15 a page). */
+export const getBatchFund = (code: string) => find<Fund>(batchPath(code, "/fund"));
+export const getBatchFundPayments = (code: string, page: number) => find<FundPaymentPage>(batchPath(code, `/fund/payments?page=${page}`));
+
+/** My Classes: upcoming (all) and past (20 a page). */
+export const getMyClasses = (page: number) => find<MyClasses>(`/classes?page=${page}`);
+

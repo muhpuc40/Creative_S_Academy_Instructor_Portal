@@ -215,3 +215,15 @@ export const ImageIcon = (p: IconProps) => (
     <path d="m21 15-5-5L5 21" />
   </svg>
 );
+
+export const BookIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
+  </svg>
+);
+
+export const VideoIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="m16 13 5 3V8l-5 3M3 7h13v10H3z" />
+  </svg>
+);
