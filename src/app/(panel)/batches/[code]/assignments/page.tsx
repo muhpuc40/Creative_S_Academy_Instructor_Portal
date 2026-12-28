@@ -21,7 +21,7 @@ export default async function BatchAssignmentsPage({ params }: PageProps<"/batch
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted">Assignments you grade in this batch. Open one to see the submissions and give marks.</p>
+      <p className="text-sm text-muted">Open an assignment to review submissions and give marks.</p>
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {assignments.data.map((assignment) => (
           <li key={assignment.id} className="flex flex-col rounded-2xl border border-line bg-white p-4 text-sm">
