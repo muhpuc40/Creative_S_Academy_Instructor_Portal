@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { MoneyCards, MoneyPageSkeleton } from "@/components/panel/MoneyCards";
 import { NotApproved } from "@/components/panel/NotApproved";
 import { LoadError, PageTitle } from "@/components/panel/PageTitle";
 import { Pager } from "@/components/panel/Pager";
@@ -34,7 +35,7 @@ export default async function PayoutsPage({ searchParams }: Props) {
         title="Payout Overview"
         subtitle="Ask for your money, and see everything we've sent you."
       />
-      <Suspense key={page} fallback={<Loading />}>
+      <Suspense key={page} fallback={<MoneyPageSkeleton />}>
         <PayoutsView page={page} />
       </Suspense>
     </div>
@@ -44,7 +45,8 @@ export default async function PayoutsPage({ searchParams }: Props) {
 async function PayoutsView({ page }: { page: number }) {
   const me = await getMe();
   if (!me) return <LoadError />;
-  if (me.approval !== "approved") return <NotApproved approval={me.approval} what="payouts" />;
+  if (me.approval !== "approved")
+    return <NotApproved approval={me.approval} what="payouts" />;
 
   const payouts = await getPayouts(page);
   if (!payouts) return <LoadError />;
@@ -62,28 +64,7 @@ async function PayoutsView({ page }: { page: number }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        <Stat
-          className="col-span-2 lg:col-span-1"
-          label="Available"
-          value={taka(summary.available)}
-          hint={
-            summary.on_hold > 0
-              ? `${taka(summary.on_hold)} more on hold`
-              : "you can ask for it"
-          }
-        />
-        <Stat
-          label="In payout request"
-          value={taka(summary.requested)}
-          hint="waiting to be sent"
-        />
-        <Stat
-          label="Paid to you"
-          value={taka(summary.paid)}
-          hint="already sent"
-        />
-      </div>
+      <MoneyCards money={summary} />
 
       <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
         <Card
@@ -144,15 +125,8 @@ function RequestArea({
       )}
       {summary.reason === "below_minimum" && (
         <p className="text-sm text-muted">
-          You have {taka(summary.available)} available. Your share is added when
-          the payments of a batch you teach are settled.
-          See each one on the{" "}
-          <Link
-            href="/earnings"
-            className="font-medium text-brand hover:underline">
-            Earnings
-          </Link>{" "}
-          page.
+          You&apos;ve {taka(summary.available)} available. Your share is added
+          when batch payments are settled.
         </p>
       )}
     </div>
@@ -187,39 +161,5 @@ function SendTo({ details }: { details: PaymentDetails }) {
       <dt className="text-muted">{bank ? "Account holder" : "Account name"}</dt>
       <dd className="text-ink">{details.payout_account_name}</dd>
     </dl>
-  );
-}
-
-function Stat({
-  label,
-  value,
-  hint,
-  className,
-}: {
-  label: string;
-  value: string;
-  hint: string;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`rounded-2xl border border-line bg-white p-4 ${className ?? ""}`}>
-      <p className="text-sm text-muted">{label}</p>
-      <p className="mt-1 font-heading text-2xl font-bold text-ink">{value}</p>
-      <p className="mt-0.5 text-xs text-muted">{hint}</p>
-    </div>
-  );
-}
-
-function Loading() {
-  return (
-    <div className="space-y-6" aria-hidden>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        {Array.from({ length: 3 }, (_, i) => (
-          <div key={i} className="h-24 animate-pulse rounded-2xl bg-white" />
-        ))}
-      </div>
-      <div className="h-72 animate-pulse rounded-2xl bg-white" />
-    </div>
   );
 }

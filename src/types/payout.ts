@@ -7,6 +7,8 @@ export type PayoutReason = "open_request" | "no_payment_details" | "below_minimu
 
 export type PayoutSummary = {
   earned: number;
+  /** how many batches it came from */
+  batches: number;
   on_hold: number;
   /** their shares of batch funds past the hold - payouts asked for or paid */
   available: number;
