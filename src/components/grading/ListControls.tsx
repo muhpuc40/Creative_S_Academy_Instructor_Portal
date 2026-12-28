@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { ScrollRow } from "@/components/panel/ScrollRow";
 import { cn } from "@/lib/format";
 
 /**
- * Filter pills (links, so the filter is in the URL) and a search-by-name box, above a list of students.
+ * Filters (links, so the filter is in the URL; on a phone a box that swipes sideways, like the batch tabs) and a search-by-name box, above a list of students.
  * The search keeps the filter; a filter keeps the search; both go back to page 1.
  */
 export function ListControls({
@@ -23,16 +24,16 @@ export function ListControls({
 
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <nav aria-label="Filter" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <ul className="flex gap-2 whitespace-nowrap">
+      <ScrollRow label="Filter" current={filter}>
+        <ul className="flex w-max gap-1 whitespace-nowrap p-1.5 md:gap-2 md:p-0">
           {filters.map((f) => (
             <li key={f.key}>
               <Link
                 href={href(f.key)}
                 aria-current={filter === f.key ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition",
-                  filter === f.key ? "border-brand-purple bg-brand-purple text-white" : "border-line bg-white text-ink hover:bg-soft",
+                  "flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-medium transition md:rounded-full md:border md:px-3.5",
+                  filter === f.key ? "bg-brand-purple text-white md:border-brand-purple" : "text-muted hover:bg-soft hover:text-ink md:border-line md:bg-white md:text-ink",
                 )}
               >
                 {f.label}
@@ -41,7 +42,7 @@ export function ListControls({
             </li>
           ))}
         </ul>
-      </nav>
+      </ScrollRow>
       <form action={base} className="flex gap-2">
         {filter !== "all" && <input type="hidden" name="filter" value={filter} />}
         <input
