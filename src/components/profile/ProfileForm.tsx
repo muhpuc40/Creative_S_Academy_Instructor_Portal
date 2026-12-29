@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AuthField } from "@/components/auth/AuthField";
-import { Card, FormNote } from "@/components/settings/Card";
+import { Card, FormNote } from "@/components/panel/Card";
 import { ClockIcon, CloseIcon } from "@/components/ui/Icons";
 import { Button } from "@/components/ui/Button";
 import { sendAccount } from "@/lib/account-client";
