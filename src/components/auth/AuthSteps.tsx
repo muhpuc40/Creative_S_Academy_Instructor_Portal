@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { MailIcon, PhoneIcon } from "@/components/ui/Icons";
 import { useSecondsLeft } from "@/hooks/useCountdown";
-import { cn } from "@/lib/format";
+import { cn, shortDate } from "@/lib/format";
 import type { ActiveDevice, CodeOption } from "@/types/auth";
 import { AuthField } from "./AuthField";
 
@@ -203,7 +203,7 @@ export function DeviceStep({
         <div key={d.id} className="flex items-center justify-between gap-3 rounded-xl border border-line px-4 py-3">
           <span className="min-w-0">
             <span className="block truncate text-sm font-semibold text-ink">{d.device_name || "Unknown device"}</span>
-            {d.last_used_at && <span className="block text-xs text-muted">Last active {new Date(d.last_used_at).toLocaleDateString()}</span>}
+            {d.last_used_at && <span className="block text-xs text-muted">Last active {shortDate(d.last_used_at)}</span>}
           </span>
           <Button variant="outline" size="sm" disabled={busy} onClick={() => onReplace(d.id)}>
             Sign out
