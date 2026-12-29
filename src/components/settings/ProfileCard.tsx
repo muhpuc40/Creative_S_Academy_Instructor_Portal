@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { sendAccount } from "@/lib/account-client";
 import type { FieldErrors } from "@/lib/auth/client";
 import { cn } from "@/lib/format";
-import { Card, FormNote } from "./Card";
+import { Card, FormNote } from "@/components/panel/Card";
 
 const MAX_BYTES = 2 * 1024 * 1024;
 
@@ -88,7 +88,7 @@ export function ProfileCard({
     if (file) form.set("avatar", file);
     else if (removed) form.set("remove_avatar", "1");
 
-    const result = await sendAccount<{ message: string }>(
+    const result = await sendAccount(
       "profile",
       "POST",
       form,
@@ -117,8 +117,8 @@ export function ProfileCard({
           <div className="space-y-4">
             <div className="flex items-center gap-4">
               <span className="bg-brand-gradient grid size-16 shrink-0 place-items-center overflow-hidden rounded-full text-xl font-semibold uppercase text-white">
-                {/* eslint-disable-next-line @next/next/no-img-element -- photos come from the Laravel host */}
                 {shown ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- photos come from the Laravel host
                   <img src={shown} alt="" className="size-full object-cover" />
                 ) : (
                   value.trim().charAt(0)

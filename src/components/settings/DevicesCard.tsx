@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { sendAccount } from "@/lib/account-client";
-import { Card, FormNote } from "./Card";
+import { Card, FormNote } from "@/components/panel/Card";
 
 export type DeviceItem = { id: number; label: string; location: string | null; lastActive: string; current: boolean };
 
@@ -16,7 +16,7 @@ export function DevicesCard({ devices }: { devices: DeviceItem[] }) {
   const logout = async (id: number) => {
     setBusy(id);
     setNote(null);
-    const result = await sendAccount<{ message: string }>("devices/logout", "POST", { id });
+    const result = await sendAccount("devices/logout", "POST", { id });
     setBusy(null);
     if (!result.ok) return setNote({ ok: false, text: result.message });
     setNote({ ok: true, text: "That device is signed out." });

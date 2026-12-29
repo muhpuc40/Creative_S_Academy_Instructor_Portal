@@ -5,7 +5,7 @@ import { AuthField } from "@/components/auth/AuthField";
 import { Button } from "@/components/ui/Button";
 import { sendAccount } from "@/lib/account-client";
 import type { FieldErrors } from "@/lib/auth/client";
-import { Card, FormNote } from "./Card";
+import { Card, FormNote } from "@/components/panel/Card";
 
 const EMPTY = { current_password: "", password: "", password_confirmation: "" };
 
@@ -24,7 +24,7 @@ export function PasswordCard() {
     if (fields.password !== fields.password_confirmation) return setErrors({ password_confirmation: "The two new passwords don't match." });
     setBusy(true);
     setNote(null);
-    const result = await sendAccount<{ message: string }>("password", "PUT", fields);
+    const result = await sendAccount("password", "PUT", fields);
     setBusy(false);
     if (!result.ok) {
       setErrors(result.errors);
