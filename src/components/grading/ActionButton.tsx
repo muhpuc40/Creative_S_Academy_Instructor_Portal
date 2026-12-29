@@ -39,7 +39,7 @@ export function ActionButton({
     if (busy || (confirm && !window.confirm(confirm))) return;
     setBusy(true);
     setError(null);
-    const result = await sendAccount<{ message?: string }>(path, method, body ?? {});
+    const result = await sendAccount(path, method, body ?? {});
     setBusy(false);
     if (!result.ok) {
       setError(result.message);

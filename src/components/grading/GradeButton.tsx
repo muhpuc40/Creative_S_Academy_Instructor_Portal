@@ -49,7 +49,7 @@ export function GradeButton({
       return;
     }
     setBusy(true);
-    const result = await sendAccount<{ message: string }>(`results/${resultId}/grade`, "PATCH", { marks: n, feedback: text.trim() || null });
+    const result = await sendAccount(`results/${resultId}/grade`, "PATCH", { marks: n, feedback: text.trim() || null });
     setBusy(false);
     if (!result.ok) {
       setError(result.errors.marks ?? result.errors.feedback ?? result.message);

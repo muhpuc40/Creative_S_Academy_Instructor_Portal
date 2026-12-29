@@ -5,12 +5,14 @@ import {
 import { ActionButton } from "@/components/grading/ActionButton";
 import { GradeButton } from "@/components/grading/GradeButton";
 import { InstructionButton } from "@/components/grading/InstructionButton";
-import { listHref, ListControls } from "@/components/grading/ListControls";
+import { ListControls } from "@/components/grading/ListControls";
 import { DetailHeader } from "@/components/panel/DetailHeader";
+import { EmptyBox } from "@/components/panel/EmptyBox";
 import { Pager } from "@/components/panel/Pager";
 import { StatusPill } from "@/components/panel/StatusPill";
 import { FileIcon } from "@/components/ui/Icons";
-import { formatDateTime, shortDate } from "@/lib/format";
+import { clockTime, formatDateTime, shortDate } from "@/lib/format";
+import { listUrl } from "@/lib/list";
 import type { AssignmentRow, ExamRow } from "@/types/batch";
 import type { GradingPage, GradingRow } from "@/types/grading";
 
@@ -71,15 +73,15 @@ export function GradingView({
         }
         description={
           <>
-            {work.batch.code} · {work.module ?? "—"} ·{" "}
+            {work.batch_code} · {work.module ?? "—"} ·{" "}
             {exam
-              ? `${formatDateTime(work.starts_at)} – ${work.ends_at ? new Date(work.ends_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Dhaka" }).toLowerCase() : ""}`
+              ? `${formatDateTime(work.starts_at)} – ${work.ends_at ? clockTime(work.ends_at) : ""}`
               : `Due ${formatDateTime(work.due_at)}${work.allow_late ? " (late allowed)" : ""}`}{" "}
             · Out of {work.total_marks} marks
             {exam && work.pass_marks ? `, pass ${work.pass_marks}` : ""}
           </>
         }
-        backHref={`/batches/${encodeURIComponent(work.batch.code)}/${exam ? "exams" : "assignments"}`}
+        backHref={`/batches/${encodeURIComponent(work.batch_code)}/${exam ? "exams" : "assignments"}`}
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -168,13 +170,13 @@ export function GradingView({
       />
 
       {data.length === 0 ? (
-        <section className="rounded-2xl border border-dashed border-line bg-white p-8 text-center">
-          <h3 className="font-semibold text-ink">
-            {search || filter !== "all"
+        <EmptyBox
+          title={
+            search || filter !== "all"
               ? "No student matches"
-              : "No students yet"}
-          </h3>
-        </section>
+              : "No students yet"
+          }
+        />
       ) : (
         <>
           <div className="hidden overflow-x-auto rounded-2xl border border-line bg-white lg:block">
@@ -259,7 +261,7 @@ export function GradingView({
       <Pager
         page={meta.current_page}
         lastPage={meta.last_page}
-        href={listHref(base, filter, search)}
+        href={(n) => listUrl(base, { filter, search, page: n })}
       />
     </div>
   );
