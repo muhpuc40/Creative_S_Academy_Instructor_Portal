@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { FormNote } from "@/components/settings/Card";
+import { FormNote } from "@/components/panel/Card";
 import { Button } from "@/components/ui/Button";
 import { sendAccount } from "@/lib/account-client";
 import { cn, taka } from "@/lib/format";
@@ -39,7 +39,7 @@ export function RequestPayout({ summary }: { summary: PayoutSummary }) {
     if (problem) return;
 
     setBusy(true);
-    const result = await sendAccount<{ message: string }>("payouts", "POST", { amount: Number(amount) });
+    const result = await sendAccount("payouts", "POST", { amount: Number(amount) });
     setBusy(false);
     if (!result.ok) {
       setError(result.errors.amount ?? null);

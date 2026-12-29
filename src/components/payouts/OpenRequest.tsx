@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { FormNote } from "@/components/settings/Card";
+import { FormNote } from "@/components/panel/Card";
 import { Button } from "@/components/ui/Button";
 import { ClockIcon } from "@/components/ui/Icons";
 import { sendAccount } from "@/lib/account-client";
@@ -20,7 +20,7 @@ export function OpenRequest({ payout }: { payout: PayoutRow }) {
     if (busy) return;
     setBusy(true);
     setNote(null);
-    const result = await sendAccount<{ message: string }>(`payouts/${payout.id}/cancel`, "POST", {});
+    const result = await sendAccount(`payouts/${payout.id}/cancel`, "POST", {});
     setBusy(false);
     if (!result.ok) {
       setNote({ ok: false, text: result.errors.payout ?? result.message });
