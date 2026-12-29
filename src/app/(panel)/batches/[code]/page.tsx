@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LoadError } from "@/components/panel/PageTitle";
-import { formatDateTime, shortDate } from "@/lib/format";
+import { shortDate } from "@/lib/format";
 import { getBatch } from "@/lib/instructor";
 
 export const metadata: Metadata = { title: "Batch" };
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-/** Overview tab: what the batch is, the counts, and its next live class. */
+/** Overview tab: what the batch is, and the counts. */
 export default async function BatchOverviewPage({ params }: PageProps<"/batches/[code]">) {
   const batch = await getBatch(decodeURIComponent((await params).code));
   if (batch === "missing") notFound();
@@ -44,32 +44,14 @@ export default async function BatchOverviewPage({ params }: PageProps<"/batches/
         </dl>
       </section>
 
-      <div className="space-y-6">
-        <div className="grid grid-cols-2 gap-3">
-          {stats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-line bg-white p-4">
-              <p className="text-sm text-muted">{stat.label}</p>
-              <p className="mt-1 font-heading text-xl font-bold text-ink">{stat.value}</p>
-              {stat.hint && <p className="mt-0.5 text-xs text-muted">{stat.hint}</p>}
-            </div>
-          ))}
-        </div>
-
-        <section className="rounded-2xl border border-line bg-white p-5">
-          <h3 className="font-semibold text-ink">Next live class</h3>
-          {batch.next_class ? (
-            <div className="mt-2 text-sm">
-              <p className="font-medium text-ink">{batch.next_class.title ?? "Live class"}</p>
-              <p className="text-muted">{formatDateTime(batch.next_class.starts_at)}</p>
-              <p className="mt-1 text-muted">
-                By {batch.next_class.instructor ?? "—"}
-                {batch.next_class.mine && <span className="ml-1.5 rounded-full bg-soft px-1.5 text-xs font-medium text-brand-purple">You</span>}
-              </p>
-            </div>
-          ) : (
-            <p className="mt-2 text-sm text-muted">No live class scheduled.</p>
-          )}
-        </section>
+      <div className="grid grid-cols-2 gap-3">
+        {stats.map((stat) => (
+          <div key={stat.label} className="rounded-2xl border border-line bg-white p-4">
+            <p className="text-sm text-muted">{stat.label}</p>
+            <p className="mt-1 font-heading text-xl font-bold text-ink">{stat.value}</p>
+            {stat.hint && <p className="mt-0.5 text-xs text-muted">{stat.hint}</p>}
+          </div>
+        ))}
       </div>
     </div>
   );

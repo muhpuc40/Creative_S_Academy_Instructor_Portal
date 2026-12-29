@@ -1,32 +1,27 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { EmptyBox } from "@/components/batches/Pills";
+import { EmptyBox } from "@/components/panel/EmptyBox";
 import { LoadError } from "@/components/panel/PageTitle";
 import { Pager } from "@/components/panel/Pager";
+import { SearchBox } from "@/components/panel/SearchBox";
 import { getBatchStudents } from "@/lib/instructor";
+import { listUrl, readPage, readSearch } from "@/lib/list";
 import type { StudentRow } from "@/types/batch";
 
 export const metadata: Metadata = { title: "Students" };
-
-const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
 
 /** Students tab: names and counts only (no contact details). ?search= by name, ?page= pages it. */
 export default async function BatchStudentsPage({ params, searchParams }: PageProps<"/batches/[code]/students">) {
   const code = decodeURIComponent((await params).code);
   const query = await searchParams;
-  const search = one(query.search).trim().slice(0, 100);
-  const page = Math.max(1, Number.parseInt(one(query.page) || "1", 10) || 1);
+  const search = readSearch(query);
+  const page = readPage(query);
 
   const students = await getBatchStudents(code, page, search);
   if (students === "missing") notFound();
   if (!students) return <LoadError />;
   const { totals, data, meta } = students;
   const base = `/batches/${encodeURIComponent(code)}/students`;
-  const href = (n: number) => {
-    const qs = new URLSearchParams({ ...(search ? { search } : {}), ...(n > 1 ? { page: String(n) } : {}) }).toString();
-    return qs ? `${base}?${qs}` : base;
-  };
 
   return (
     <div className="space-y-4">
@@ -34,24 +29,7 @@ export default async function BatchStudentsPage({ params, searchParams }: PagePr
         <p className="text-sm text-muted">
           Attendance counts the {totals.live_classes} live {totals.live_classes === 1 ? "class" : "classes"} that are over.
         </p>
-        <form action={base} className="flex gap-2">
-          <input
-            type="search"
-            name="search"
-            defaultValue={search}
-            placeholder="Search by name..."
-            aria-label="Search by name"
-            className="h-10 w-full rounded-xl border border-line bg-white px-3 text-sm outline-none focus:border-brand-purple sm:w-60"
-          />
-          <button type="submit" className="h-10 rounded-xl border border-line bg-white px-4 text-sm font-medium text-ink hover:bg-soft">
-            Search
-          </button>
-          {search && (
-            <Link href={base} className="inline-flex h-10 items-center px-2 text-sm font-medium text-muted hover:text-ink">
-              Reset
-            </Link>
-          )}
-        </form>
+        <SearchBox base={base} search={search} />
       </div>
 
       {data.length === 0 ? (
@@ -123,7 +101,7 @@ export default async function BatchStudentsPage({ params, searchParams }: PagePr
           </ul>
         </>
       )}
-      <Pager page={page} lastPage={meta.last_page} href={href} />
+      <Pager page={page} lastPage={meta.last_page} href={(n) => listUrl(base, { search, page: n })} />
     </div>
   );
 }

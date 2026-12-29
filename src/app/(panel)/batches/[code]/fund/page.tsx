@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { EmptyBox } from "@/components/batches/Pills";
+import { EmptyBox } from "@/components/panel/EmptyBox";
 import { LoadError } from "@/components/panel/PageTitle";
 import { Pager } from "@/components/panel/Pager";
 import { cn, formatDateTime, shortDate, taka } from "@/lib/format";
 import { getBatchFund, getBatchFundPayments } from "@/lib/instructor";
+import { listUrl, readPage } from "@/lib/list";
 import type { Fund, FundPaymentPage } from "@/types/batch";
 
 export const metadata: Metadata = { title: "Instructor fund" };
 
-const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
 const percent = (value: number) => `${Number(value.toFixed(2))}%`;
 
 /**
@@ -18,7 +18,7 @@ const percent = (value: number) => `${Number(value.toFixed(2))}%`;
  */
 export default async function BatchFundPage({ params, searchParams }: PageProps<"/batches/[code]/fund">) {
   const code = decodeURIComponent((await params).code);
-  const page = Math.max(1, Number.parseInt(one((await searchParams).page) || "1", 10) || 1);
+  const page = readPage(await searchParams);
   const [fund, payments] = await Promise.all([getBatchFund(code), getBatchFundPayments(code, page)]);
   if (fund === "missing" || payments === "missing") notFound();
   if (!fund || !payments) return <LoadError />;
@@ -29,7 +29,7 @@ export default async function BatchFundPage({ params, searchParams }: PageProps<
       <Cards cards={fund.cards} />
       <Settlements settlements={fund.settlements} />
       <Payments payments={payments} />
-      <Pager page={page} lastPage={payments.meta.last_page} href={(n) => (n > 1 ? `${base}?page=${n}` : base)} />
+      <Pager page={page} lastPage={payments.meta.last_page} href={(n) => listUrl(base, { page: n })} />
     </div>
   );
 }

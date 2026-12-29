@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AssignmentStatusPill, EmptyBox } from "@/components/batches/Pills";
+import { AssignmentStatusPill } from "@/components/batches/Pills";
+import { EmptyBox } from "@/components/panel/EmptyBox";
 import { LoadError } from "@/components/panel/PageTitle";
 import { buttonClasses } from "@/components/ui/Button";
 import { formatDateTime } from "@/lib/format";

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClassTable } from "@/components/batches/ClassTable";
-import { EmptyBox } from "@/components/batches/Pills";
+import { EmptyBox } from "@/components/panel/EmptyBox";
 import { LoadError } from "@/components/panel/PageTitle";
 import { getBatchClasses } from "@/lib/instructor";
 

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { BatchStatusPill, EmptyBox } from "@/components/batches/Pills";
+import { BatchStatusPill } from "@/components/batches/Pills";
+import { EmptyBox } from "@/components/panel/EmptyBox";
 import { NotApproved } from "@/components/panel/NotApproved";
 import { LoadError, PageTitle } from "@/components/panel/PageTitle";
 import { getMe } from "@/lib/auth/session";
