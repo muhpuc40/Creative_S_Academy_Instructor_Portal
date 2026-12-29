@@ -2,8 +2,8 @@
 // Laravel checks the same again, by the files' contents.
 
 export const MAX_FILES = 3;
-export const MAX_FILE_BYTES = 5 * 1024 * 1024;
-export const FILE_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const FILE_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 export const FILE_ACCEPT = ".jpg,.jpeg,.png,.webp,.pdf";
 export const MAX_SUBJECT = 150;
 export const MAX_MESSAGE = 5000;

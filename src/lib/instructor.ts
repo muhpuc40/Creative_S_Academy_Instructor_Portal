@@ -4,7 +4,9 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { TOKEN_COOKIE } from "./auth/cookies";
 import { instructorApi } from "./auth/laravel";
-import type { AssignmentRow, BatchList, BatchOverview, ClassRow, ExamRow, Fund, FundPaymentPage, MyClasses, StudentPage } from "@/types/batch";
+import { listUrl } from "./list";
+import type { AssignmentRow, BatchList, BatchOverview, ClassRow, ExamRow, Fund, FundPaymentPage, StudentPage } from "@/types/batch";
+import type { Home } from "@/types/dashboard";
 import type { AttendancePage, GradingPage } from "@/types/grading";
 import type { Device } from "@/types/instructor";
 import type { Earnings } from "@/types/earning";
@@ -36,6 +38,9 @@ export const getNotifications = () => get<NotificationPage>("/notifications?page
 
 /** The profile page: address, professional details, ID and where payouts go. */
 export const getProfileDetails = () => get<ProfileData>("/details");
+
+/** The dashboard: their upcoming classes, and the courses and combos to share (approved instructors only). */
+export const getHome = () => get<Home>("/home");
 
 /** The Earnings page: their share of each batch settlement, newest first, and their balance. */
 export const getEarnings = (page: number) => get<Earnings>(`/batch-earnings?page=${page}`);
@@ -91,24 +96,18 @@ export const getBatchAssignments = (code: string) => find<{ data: AssignmentRow[
 
 /** Students tab: names and counts, 25 a page, ?search= by name. */
 export const getBatchStudents = (code: string, page: number, search: string) =>
-  find<StudentPage>(batchPath(code, `/students?${new URLSearchParams({ page: String(page), ...(search ? { search } : {}) })}`));
+  find<StudentPage>(listUrl(batchPath(code, "/students"), { search, page }));
 
 /** Instructor fund tab: the 4 cards + every settlement, and the payments into the fund (15 a page). */
 export const getBatchFund = (code: string) => find<Fund>(batchPath(code, "/fund"));
 export const getBatchFundPayments = (code: string, page: number) => find<FundPaymentPage>(batchPath(code, `/fund/payments?page=${page}`));
 
-/** My Classes: upcoming (all) and past (20 a page). */
-export const getMyClasses = (page: number) => find<MyClasses>(`/classes?page=${page}`);
-
-const listQuery = (filter: string, search: string, page: number) =>
-  new URLSearchParams({ ...(filter !== "all" ? { filter } : {}), ...(search ? { search } : {}), ...(page > 1 ? { page: String(page) } : {}) }).toString();
-
 /** Grading an exam / assignment the admin gave them: its details and every student's answer (50 a page). */
 export const getExamGrading = (id: string, filter: string, search: string, page: number) =>
-  find<GradingPage>(`/exams/${encodeURIComponent(id)}?${listQuery(filter, search, page)}`);
+  find<GradingPage>(listUrl(`/exams/${encodeURIComponent(id)}`, { filter, search, page }));
 export const getAssignmentGrading = (id: string, filter: string, search: string, page: number) =>
-  find<GradingPage>(`/assignments/${encodeURIComponent(id)}?${listQuery(filter, search, page)}`);
+  find<GradingPage>(listUrl(`/assignments/${encodeURIComponent(id)}`, { filter, search, page }));
 
 /** Attendance of their own live class: every student with their mark (50 a page). */
 export const getClassAttendance = (id: string, filter: string, search: string, page: number) =>
-  find<AttendancePage>(`/classes/${encodeURIComponent(id)}/attendance?${listQuery(filter, search, page)}`);
+  find<AttendancePage>(listUrl(`/classes/${encodeURIComponent(id)}/attendance`, { filter, search, page }));
