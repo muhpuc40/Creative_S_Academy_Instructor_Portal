@@ -6,7 +6,6 @@ export type Device = {
   device_name: string | null;
   platform: string | null;
   browser: string | null;
-  ip_address: string | null;
   /** "Dhaka, Bangladesh"; null for a local address or when unknown */
   location: string | null;
   last_used_at: string | null;

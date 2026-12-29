@@ -3,7 +3,7 @@
 export type PayoutStatus = "requested" | "paid" | "rejected" | "cancelled";
 
 /** Why a request can't be made now (reason_text says it in words). */
-export type PayoutReason = "open_request" | "no_payment_details" | "below_minimum";
+type PayoutReason = "open_request" | "no_payment_details" | "below_minimum";
 
 export type PayoutSummary = {
   earned: number;
@@ -19,7 +19,6 @@ export type PayoutSummary = {
   step: number;
   /** the most they can ask for now: available rounded down to the step */
   max_request: number;
-  payout_day: number;
   open_request: number | null;
   can_request: boolean;
   reason: PayoutReason | null;
@@ -56,5 +55,5 @@ export type Payouts = {
   summary: PayoutSummary;
   payment_details: PaymentDetails;
   data: PayoutRow[];
-  meta: { current_page: number; last_page: number; total: number };
+  meta: { last_page: number };
 };

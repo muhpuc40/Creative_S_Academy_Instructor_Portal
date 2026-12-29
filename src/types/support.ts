@@ -3,7 +3,7 @@
 export type TicketStatus = "open" | "answered" | "closed";
 
 /** A file on a support message; `id` downloads through /api/account/support/attachments/{id}. */
-export type TicketAttachment = { id: number; name: string; mime: string; size: number; is_image: boolean };
+export type TicketAttachment = { id: number; name: string; size: number; is_image: boolean };
 
 /** One message of a ticket: the instructor's own (from "user") or support's (from "admin"). */
 export type TicketMessage = {
@@ -21,7 +21,6 @@ export type SupportTicket = {
   ticket_no: string;
   subject: string;
   status: TicketStatus;
-  status_label: string;
   last_reply_at: string;
   last_reply_by: "user" | "admin";
   /** support replied since the instructor last opened it */
@@ -31,4 +30,4 @@ export type SupportTicket = {
 
 export type SupportTicketDetail = SupportTicket & { closed_at: string | null; messages: TicketMessage[] };
 
-export type TicketPage = { data: SupportTicket[]; next_page: number | null; unread: number };
+export type TicketPage = { data: SupportTicket[]; next_page: number | null };

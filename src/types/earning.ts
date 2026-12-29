@@ -16,9 +16,9 @@ export type EarningRow = {
 };
 
 export type Earnings = {
-  summary: { earned: number; shares: number; batches: number };
+  summary: { earned: number; batches: number };
   /** the same numbers as the Payouts page */
   balance: { on_hold: number; available: number; requested: number; paid: number };
   data: EarningRow[];
-  meta: { current_page: number; last_page: number; total: number };
+  meta: { last_page: number };
 };

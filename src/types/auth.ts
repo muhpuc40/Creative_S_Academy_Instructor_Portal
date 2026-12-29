@@ -1,13 +1,10 @@
 // Shapes used by instructor login / sign-up (Laravel /api/v1/instructor/...).
 
 export type Instructor = {
-  public_id: string;
   name: string;
   email: string;
   phone: string | null;
   avatar: string | null;
-  status: string;
-  last_login_at: string | null;
 };
 
 /** Shown to students on the instructor's batches (title), and kept for the profile (bio). */
@@ -23,8 +20,6 @@ export type CodeOption = { channel: "email" | "sms"; masked: string };
 export type ActiveDevice = {
   id: number;
   device_name: string | null;
-  platform: string | null;
-  browser: string | null;
   last_used_at: string | null;
 };
 

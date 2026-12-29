@@ -1,10 +1,10 @@
-// My Batches, a batch's tabs and My Classes (Laravel GET /api/v1/instructor/batches..., /classes).
+// My Batches and a batch's tabs (Laravel GET /api/v1/instructor/batches...).
 
 export type BatchStatus = "upcoming" | "running" | "completed" | "cancelled";
 export type ClassStatus = "scheduled" | "held" | "cancelled" | "rescheduled";
 
 /** What a batch is: the list card and the batch page header. */
-export type BatchCard = {
+type BatchCard = {
   code: string;
   name: string;
   course: string | null;
@@ -19,8 +19,6 @@ export type BatchListItem = BatchCard & {
   students: number;
   /** their classes here, not cancelled */
   classes: number;
-  /** their recorded classes that started + live classes held */
-  taught: number;
   /** % of students at their ended live classes; null = nothing to count yet */
   attendance: number | null;
   /** answers waiting for their marks */
@@ -44,17 +42,14 @@ export type BatchOverview = BatchCard & {
     my_assignments: number;
     to_grade: number;
   };
-  /** the batch's next live class (anyone's) */
-  next_class: { starts_at: string; ends_at: string; title: string | null; instructor: string | null; mine: boolean } | null;
 };
 
 export type ClassRow = {
   id: number;
-  /** its place in the batch's schedule (Class schedule tab only) */
-  number?: number;
+  /** its place in the batch's schedule */
+  number: number;
   starts_at: string;
   ends_at: string;
-  duration_minutes: number;
   module: string | null;
   title: string | null;
   type: "live" | "recorded" | null;
@@ -71,8 +66,6 @@ export type ClassRow = {
   has_link: boolean;
   /** their own live class that started: present + late */
   attended: number | null;
-  /** My Classes only */
-  batch?: { code: string; name: string; course: string | null };
 };
 
 export type ExamRow = {
@@ -80,11 +73,9 @@ export type ExamRow = {
   title: string;
   module: string | null;
   starts_at: string;
-  ends_at: string;
   duration_minutes: number;
   total_marks: number;
   pass_marks: number;
-  has_paper: boolean;
   result_published: boolean;
   status: "scheduled" | "running" | "finished" | "cancelled";
   answers: number;
@@ -95,10 +86,8 @@ export type AssignmentRow = {
   id: number;
   title: string;
   module: string | null;
-  assigned_at: string;
   due_at: string;
   total_marks: number;
-  has_file: boolean;
   allow_late: boolean;
   status: "draft" | "published" | "closed";
   submissions: number;
@@ -118,7 +107,7 @@ export type StudentRow = {
 export type StudentPage = {
   totals: { live_classes: number; assignments: number; exams: number };
   data: StudentRow[];
-  meta: { current_page: number; last_page: number; total: number };
+  meta: { last_page: number };
 };
 
 /** Instructor fund tab: the same as the admin's batch page. */
@@ -135,11 +124,5 @@ export type Fund = {
 
 export type FundPaymentPage = {
   data: { paid_on: string; order_no: string | null; student: string | null; payment: number; installment: string | null; amount: number; rate_percent: number }[];
-  meta: { current_page: number; last_page: number; total: number };
-};
-
-export type MyClasses = {
-  upcoming: ClassRow[];
-  past: ClassRow[];
-  meta: { current_page: number; last_page: number; total: number };
+  meta: { last_page: number };
 };

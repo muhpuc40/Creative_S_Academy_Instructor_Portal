@@ -25,7 +25,7 @@ export type ProfileDetails = {
   payout_branch: string | null;
 };
 
-export type ProfileOptions = {
+type ProfileOptions = {
   /** nid -> "National ID (NID)", passport -> "Passport" */
   id_types: Record<string, string>;
   /** the methods turned on in the admin's Payout Settings */
