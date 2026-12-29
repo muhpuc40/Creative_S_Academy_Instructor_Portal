@@ -83,23 +83,9 @@ export const LogOutIcon = (p: IconProps) => (
   </svg>
 );
 
-export const ArrowUpRightIcon = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <path d="M7 17 17 7M8 7h9v9" />
-  </svg>
-);
-
 export const CheckIcon = (p: IconProps) => (
   <svg {...base} {...p}>
     <path d="M20 6 9 17l-5-5" />
-  </svg>
-);
-
-/** Filled star (ratings). */
-export const CopyIcon = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <rect x="9" y="9" width="12" height="12" rx="2" />
-    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
   </svg>
 );
 
@@ -117,37 +103,9 @@ export const LockIcon = (p: IconProps) => (
   </svg>
 );
 
-export const CalendarIcon = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <rect x="3" y="4" width="18" height="18" rx="2" />
-    <path d="M16 2v4M8 2v4M3 10h18" />
-  </svg>
-);
-
-export const WalletIcon = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3" />
-    <path d="M21 12h-5a2 2 0 0 0 0 4h5v-4Z" />
-  </svg>
-);
-
 export const ChevronRightIcon = (p: IconProps) => (
   <svg {...base} {...p}>
     <path d="m9 18 6-6-6-6" />
-  </svg>
-);
-
-export const ChevronDownIcon = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <path d="m6 9 6 6 6-6" />
-  </svg>
-);
-
-export const UsersIcon = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-    <circle cx="9" cy="7" r="4" />
-    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
   </svg>
 );
 
@@ -192,30 +150,6 @@ export const UploadIcon = (p: IconProps) => (
 );
 
 // ---- Dashboard: share ----
-export const ShareIcon = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <circle cx="18" cy="5" r="3" />
-    <circle cx="6" cy="12" r="3" />
-    <circle cx="18" cy="19" r="3" />
-    <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
-  </svg>
-);
-
-export const LinkIcon = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
-    <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
-  </svg>
-);
-
-export const ImageIcon = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <rect x="3" y="3" width="18" height="18" rx="2" />
-    <circle cx="9" cy="9" r="2" />
-    <path d="m21 15-5-5L5 21" />
-  </svg>
-);
-
 export const BookIcon = (p: IconProps) => (
   <svg {...base} {...p}>
     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
@@ -225,5 +159,22 @@ export const BookIcon = (p: IconProps) => (
 export const VideoIcon = (p: IconProps) => (
   <svg {...base} {...p}>
     <path d="m16 13 5 3V8l-5 3M3 7h13v10H3z" />
+  </svg>
+);
+
+export const ShareIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="18" cy="5" r="3" />
+    <circle cx="6" cy="12" r="3" />
+    <circle cx="18" cy="19" r="3" />
+    <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+  </svg>
+);
+
+export const ImageIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <circle cx="9" cy="9" r="2" />
+    <path d="m21 15-5-5L5 21" />
   </svg>
 );
