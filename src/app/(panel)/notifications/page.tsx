@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { NotificationsFeed } from "@/components/notifications/NotificationsFeed";
 import { LoadError, PageTitle } from "@/components/panel/PageTitle";
-import { getNotifications } from "@/lib/notifications/server";
+import { getNotifications } from "@/lib/instructor";
 
 export const metadata: Metadata = { title: "Notifications" };
 

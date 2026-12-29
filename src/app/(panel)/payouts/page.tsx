@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
+import { EmptyBox } from "@/components/panel/EmptyBox";
 import { MoneyCards, MoneyPageSkeleton } from "@/components/panel/MoneyCards";
 import { NotApproved } from "@/components/panel/NotApproved";
 import { LoadError, PageTitle } from "@/components/panel/PageTitle";
@@ -8,32 +8,27 @@ import { Pager } from "@/components/panel/Pager";
 import { OpenRequest } from "@/components/payouts/OpenRequest";
 import { PayoutHistory } from "@/components/payouts/PayoutHistory";
 import { RequestPayout } from "@/components/payouts/RequestPayout";
-import { Card } from "@/components/settings/Card";
+import { Card } from "@/components/panel/Card";
 import { LinkButton } from "@/components/ui/Button";
 import { getPayouts } from "@/lib/instructor";
+import { listUrl, readPage } from "@/lib/list";
 import { getMe } from "@/lib/auth/session";
 import { taka } from "@/lib/format";
 import type { PaymentDetails, Payouts } from "@/types/payout";
 
 export const metadata: Metadata = { title: "Payouts" };
 
-type Props = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
-
 /** Ask for a payout from the balance (a round amount), cancel a waiting request, and every request so far. ?page= pages the history. */
-export default async function PayoutsPage({ searchParams }: Props) {
-  const raw = (await searchParams).page;
-  const page = Math.max(
-    1,
-    Number.parseInt(Array.isArray(raw) ? raw[0] : (raw ?? "1"), 10) || 1,
-  );
+export default async function PayoutsPage({
+  searchParams,
+}: PageProps<"/payouts">) {
+  const page = readPage(await searchParams);
 
   return (
     <div className="space-y-6">
       <PageTitle
         title="Payout Overview"
-        subtitle="Ask for your money, and see everything we've sent you."
+        subtitle="Ask for your money & see everything we've sent you."
       />
       <Suspense key={page} fallback={<MoneyPageSkeleton />}>
         <PayoutsView page={page} />
@@ -85,16 +80,14 @@ async function PayoutsView({ page }: { page: number }) {
       <section className="space-y-3">
         <h3 className="text-lg font-semibold text-ink">Your requests</h3>
         {data.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-line bg-white p-8 text-center text-sm text-muted">
-            No payout requests yet.
-          </p>
+          <EmptyBox title="No payout requests yet" />
         ) : (
           <PayoutHistory rows={data} />
         )}
         <Pager
           page={page}
           lastPage={meta.last_page}
-          href={(n) => (n > 1 ? `/payouts?page=${n}` : "/payouts")}
+          href={(n) => listUrl("/payouts", { page: n })}
         />
       </section>
     </>

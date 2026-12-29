@@ -7,11 +7,11 @@ import {
 } from "@/components/panel/PageTitle";
 import { LinkButton } from "@/components/ui/Button";
 import { ChatIcon, PlusIcon } from "@/components/ui/Icons";
-import { StatusBadge } from "@/components/ui/StatusBadge";
+import { TicketStatusPill } from "@/components/support/TicketStatusPill";
 import { routes } from "@/config/site";
 import { cn, formatDateTime } from "@/lib/format";
-import { ticketBadge } from "@/lib/support/labels";
 import { getTickets } from "@/lib/instructor";
+import { readPage } from "@/lib/list";
 import type { SupportTicket } from "@/types/support";
 
 /** /support : the instructor's support tickets, newest activity first, and "New ticket". The same as the student dashboard. */
@@ -39,8 +39,7 @@ async function Tickets({
 }: {
   searchParams: PageProps<"/support">["searchParams"];
 }) {
-  const raw = (await searchParams).page;
-  const page = Math.max(1, Number(Array.isArray(raw) ? raw[0] : raw) || 1);
+  const page = readPage(await searchParams);
 
   const result = await getTickets(page);
   if (!result) return <LoadError />;
@@ -120,7 +119,7 @@ function TicketRow({ ticket }: { ticket: SupportTicket }) {
           · {formatDateTime(ticket.last_reply_at)}
         </p>
       </div>
-      <StatusBadge badge={ticketBadge[ticket.status]} />
+      <TicketStatusPill status={ticket.status} />
     </Link>
   );
 }

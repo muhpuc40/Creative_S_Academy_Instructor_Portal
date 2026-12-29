@@ -3,15 +3,17 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ClassStatusPill } from "@/components/batches/Pills";
 import { ActionButton } from "@/components/grading/ActionButton";
-import { listHref, ListControls, readListParams } from "@/components/grading/ListControls";
+import { ListControls } from "@/components/grading/ListControls";
 import { DetailHeader } from "@/components/panel/DetailHeader";
+import { EmptyBox } from "@/components/panel/EmptyBox";
 import { NotApproved } from "@/components/panel/NotApproved";
 import { ListSkeleton, LoadError } from "@/components/panel/PageTitle";
 import { Pager } from "@/components/panel/Pager";
 import { StatusPill } from "@/components/panel/StatusPill";
-import { formatDateTime } from "@/lib/format";
+import { clockTime, formatDateTime } from "@/lib/format";
 import { getMe } from "@/lib/auth/session";
 import { getClassAttendance } from "@/lib/instructor";
+import { listUrl, readListParams } from "@/lib/list";
 import type { AttendancePage, AttendanceStatus } from "@/types/grading";
 
 export const metadata: Metadata = { title: "Attendance" };
@@ -20,7 +22,6 @@ const FILTERS = ["all", "present", "late", "excused", "absent"];
 const STATUSES: AttendanceStatus[] = ["present", "late", "excused", "absent"];
 const LABEL: Record<AttendanceStatus, string> = { present: "Present", late: "Late", excused: "Excused", absent: "Absent" };
 const TONE = { present: "green", late: "amber", excused: "blue", absent: "red" } as const;
-const time = (iso: string) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Dhaka" }).toLowerCase();
 
 /**
  * /attendance/{class id}: their own live class, a page of its own like /exams/{id}. Students who join through the website are recorded by themselves;
@@ -60,8 +61,8 @@ function View({ data, filter, search }: { data: AttendancePage; filter: string; 
       <DetailHeader
         title={cls.title ?? "Live class"}
         badges={<ClassStatusPill status={cls.status} />}
-        description={`${cls.batch.code} · ${cls.module ?? "—"} · ${formatDateTime(cls.starts_at)} – ${time(cls.ends_at)}`}
-        backHref={`/batches/${encodeURIComponent(cls.batch.code)}/classes`}
+        description={`${cls.batch_code} · ${cls.module ?? "—"} · ${formatDateTime(cls.starts_at)} – ${clockTime(cls.ends_at)}`}
+        backHref={`/batches/${encodeURIComponent(cls.batch_code)}/classes`}
       />
 
       <p className="rounded-2xl border border-line bg-white px-4 py-3 text-sm text-muted">
@@ -102,9 +103,7 @@ function View({ data, filter, search }: { data: AttendancePage; filter: string; 
       />
 
       {data.data.length === 0 ? (
-        <section className="rounded-2xl border border-dashed border-line bg-white p-8 text-center">
-          <h3 className="font-semibold text-ink">{search || filter !== "all" ? "No student matches" : "No students yet"}</h3>
-        </section>
+        <EmptyBox title={search || filter !== "all" ? "No student matches" : "No students yet"} />
       ) : (
         <>
           <div className="hidden overflow-x-auto rounded-2xl border border-line bg-white lg:block">
@@ -156,7 +155,7 @@ function View({ data, filter, search }: { data: AttendancePage; filter: string; 
           </ul>
         </>
       )}
-      <Pager page={meta.current_page} lastPage={meta.last_page} href={listHref(base, filter, search)} />
+      <Pager page={meta.current_page} lastPage={meta.last_page} href={(n) => listUrl(base, { filter, search, page: n })} />
     </div>
   );
 }
@@ -165,7 +164,7 @@ function Joined({ row }: { row: AttendancePage["data"][number] }) {
   if (!row.first_joined_at) return <span className="text-muted">—</span>;
   return (
     <>
-      {time(row.first_joined_at)}
+      {clockTime(row.first_joined_at)}
       {row.join_count > 1 && <span className="text-xs text-muted"> · joined {row.join_count} times</span>}
     </>
   );

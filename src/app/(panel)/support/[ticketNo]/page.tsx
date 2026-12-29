@@ -5,10 +5,9 @@ import { ListSkeleton, LoadError } from "@/components/panel/PageTitle";
 import { CloseTicketButton } from "@/components/support/CloseTicketButton";
 import { ReplyForm } from "@/components/support/ReplyForm";
 import { FileIcon } from "@/components/ui/Icons";
-import { StatusBadge } from "@/components/ui/StatusBadge";
+import { TicketStatusPill } from "@/components/support/TicketStatusPill";
 import { routes } from "@/config/site";
 import { cn, formatDateTime } from "@/lib/format";
-import { ticketBadge } from "@/lib/support/labels";
 import { getTicket } from "@/lib/instructor";
 import { fileSize } from "@/lib/support/files";
 import type { TicketAttachment, TicketMessage } from "@/types/support";
@@ -49,7 +48,7 @@ async function Ticket({ params }: { params: PageProps<"/support/[ticketNo]">["pa
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <StatusBadge badge={ticketBadge[ticket.status]} />
+          <TicketStatusPill status={ticket.status} />
           {!closed && <CloseTicketButton ticketNo={ticket.ticket_no} />}
         </div>
       </div>

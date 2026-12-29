@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { GradingView } from "@/components/grading/GradingView";
-import { readListParams } from "@/components/grading/ListControls";
 import { NotApproved } from "@/components/panel/NotApproved";
 import { ListSkeleton, LoadError } from "@/components/panel/PageTitle";
 import { getMe } from "@/lib/auth/session";
 import { getAssignmentGrading } from "@/lib/instructor";
+import { readListParams } from "@/lib/list";
 
 export const metadata: Metadata = { title: "Grade assignment" };
 
