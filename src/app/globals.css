@@ -27,19 +27,11 @@
   background-image: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-purple) 100%);
 }
 
-/* Thinner scrollbar for small scroll boxes (menus, dropdowns, drawers). Same as the student panel. */
-/* a row that scrolls sideways with no bar (the dashboard course carousel has arrows) */
+/* A row that scrolls sideways with no bar (ScrollRow: the batch tabs and the filters). */
 @utility scrollbar-none {
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
-  }
-}
-
-@utility scrollbar-slim {
-  &::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
   }
 }
 
