@@ -4,5 +4,5 @@ import { NotificationBell } from "./NotificationBell";
 /** The bell with its badge from GET me (the same request as the account badge). Render inside <Suspense>. */
 export async function BellLoader() {
   const me = await getMe();
-  return <NotificationBell unread={me?.unread ?? 0} />;
+  return <NotificationBell unread={me?.unread ?? 0} push={me?.push} />;
 }

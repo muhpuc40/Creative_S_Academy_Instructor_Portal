@@ -37,6 +37,6 @@ function safeNext(next: string | null): string {
 }
 
 export const config = {
-  // every page; not the API routes, Next's files, icons, robots.txt or .well-known
-  matcher: ["/((?!api/|_next/|\\.well-known/|favicon\\.ico|icon-|logo\\.png|robots\\.txt).*)"],
+  // every page; not the API routes, Next's files, icons, the service worker, robots.txt or .well-known
+  matcher: ["/((?!api/|_next/|\\.well-known/|favicon\\.ico|icon-|badge-|logo\\.png|robots\\.txt|sw\\.js|manifest\\.webmanifest).*)"],
 };

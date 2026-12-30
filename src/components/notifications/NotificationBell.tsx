@@ -6,18 +6,22 @@ import { topbarIconButton } from "@/components/panel/Topbar";
 import { BellIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/format";
 import { loadNotifications, markAllRead, markRead } from "@/lib/notifications/client";
+import { pushStateFor, syncPush } from "@/lib/notifications/push";
 import { notificationStore, useUnread } from "@/lib/notifications/store";
+import type { Push } from "@/lib/auth/session";
 import type { PanelNotification } from "@/types/notification";
 import { NoNotifications, NotificationItem, NotificationSkeleton } from "./NotificationItem";
+import { PushRow } from "./PushSettings";
 
 /** After the tab was hidden this long, coming back refreshes the badge (one request, no polling). */
 const REFRESH_AFTER_HIDDEN_MS = 5 * 60 * 1000;
 
 /**
  * The topbar bell. The badge comes with GET me (`unread`, no request of its own); the list loads
- * each time the bell is opened, which also refreshes the badge. `unread` is null while loading.
+ * each time the bell is opened, which also refreshes the badge. A browser notification arriving while the panel is
+ * open (the service worker tells this tab) adds to the badge at once. `unread` is null while loading.
  */
-export function NotificationBell({ unread: initial }: { unread: number | null }) {
+export function NotificationBell({ unread: initial, push }: { unread: number | null; push?: Push }) {
   const unread = useUnread();
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<PanelNotification[] | null>(null);
@@ -47,6 +51,27 @@ export function NotificationBell({ unread: initial }: { unread: number | null })
   useEffect(() => {
     if (initial !== null) notificationStore.setUnread(initial);
   }, [initial]);
+
+  // browser notifications; a login that gave permission before is registered again quietly
+  const { available = false, enabled = false } = push ?? {};
+  useEffect(() => {
+    if (initial === null) return;
+    notificationStore.setPush(pushStateFor(available, enabled));
+    if (available && !enabled) void syncPush();
+  }, [initial, available, enabled]);
+
+  // the service worker: a notification arrived
+  useEffect(() => {
+    if (initial === null || !("serviceWorker" in navigator)) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type !== "csa:notification") return;
+      notificationStore.setUnread(notificationStore.get() + 1);
+      if (open) void load();
+    };
+    navigator.serviceWorker.addEventListener("message", onMessage);
+    navigator.serviceWorker.startMessages();
+    return () => navigator.serviceWorker.removeEventListener("message", onMessage);
+  }, [initial, open, load]);
 
   // back to a tab left open for a while: refresh the badge
   useEffect(() => {
@@ -136,6 +161,8 @@ export function NotificationBell({ unread: initial }: { unread: number | null })
               </button>
             )}
           </div>
+
+          <PushRow />
 
           <div className="min-h-0 flex-1 overflow-y-auto">
             {items === null && loading && <NotificationSkeleton />}
