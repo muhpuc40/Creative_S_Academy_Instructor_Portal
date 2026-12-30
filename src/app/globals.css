@@ -9,14 +9,26 @@
   --color-muted: #6b6880; /* secondary text */
   --color-soft: #f7f3fe; /* light purple background */
   --color-line: #ece6f7; /* borders */
+  --color-night: #1a1530; /* behind drawers and windows */
+  --color-surface: #ffffff; /* cards */
+  --color-page: #f6f5fa; /* the page's background */
 
   --animate-slide-up: slide-up 0.3s ease-out; /* the "Open in app" bar */
+  --animate-typing-dot: typing-dot 1.2s ease-in-out infinite; /* Live chat: someone is typing */
 
+  @keyframes typing-dot {
+    0%, 60%, 100% { transform: none; opacity: 0.45; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
   @keyframes slide-up {
     from { transform: translateY(100%); }
     to { transform: none; }
   }
 }
+
+/* The panel has no dark theme. Live chat's files (shared with the student panel, which has one) use dark:, so it
+   must not follow the device here. */
+@custom-variant dark (&:where([data-theme="dark"] *));
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -86,7 +98,7 @@
 }
 
 body {
-  @apply bg-[#f6f5fa] font-sans text-ink antialiased;
+  @apply bg-page font-sans text-ink antialiased;
 }
 
 h1,

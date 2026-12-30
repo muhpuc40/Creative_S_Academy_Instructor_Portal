@@ -109,3 +109,57 @@ export async function instructorFile(path: string, token: string): Promise<globa
     return null;
   }
 }
+
+/**
+ * Streams one piece of a chunked upload (multipart: index, chunk) on to Laravel as it
+ * arrives, with its Upload-Offset header. The browser's Content-Length is passed on, so PHP gets a
+ * normal (not chunked) upload. Answers with Laravel's Upload-Offset (where to carry on).
+ * Never throws: an unreachable API comes back as 503.
+ */
+export async function instructorChunk(path: string, request: Request, token: string): Promise<LaravelResponse & { offset: string | null }> {
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    Authorization: `Bearer ${token}`,
+    "Content-Type": request.headers.get("content-type") ?? "",
+    "Upload-Offset": request.headers.get("upload-offset") ?? "",
+  };
+  const length = request.headers.get("content-length");
+  if (length) headers["Content-Length"] = length;
+  const userAgent = request.headers.get("user-agent");
+  if (userAgent) headers["User-Agent"] = userAgent;
+  const ip = visitorIp(request);
+  if (ip) headers["X-Forwarded-For"] = ip;
+
+  try {
+    const res = await fetch(`${API_URL}/api/v1/instructor${path}`, {
+      method: "POST",
+      headers,
+      body: request.body,
+      duplex: "half", // Node streams the body; browsers' RequestInit type doesn't list it
+      cache: "no-store",
+      signal: AbortSignal.timeout(5 * 60 * 1000), // one piece (10 MB) on a slow connection
+    } as RequestInit);
+    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    return { status: res.status, data, offset: res.headers.get("upload-offset") };
+  } catch {
+    return { status: 503, data: { message: "The upload didn't reach the server. Please try again." }, offset: null };
+  }
+}
+
+/**
+ * GET /api/v1/instructor{path} for a chat picture or file: Laravel answers with a redirect to a signed link, which the
+ * browser then opens itself (videos can be played from any point that way). Null when there is none.
+ */
+export async function instructorFileLink(path: string, token: string): Promise<string | null> {
+  try {
+    const res = await fetch(`${API_URL}/api/v1/instructor${path}`, {
+      headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
+      cache: "no-store",
+      redirect: "manual",
+      signal: AbortSignal.timeout(15000),
+    });
+    return res.status === 302 ? res.headers.get("location") : null;
+  } catch {
+    return null;
+  }
+}

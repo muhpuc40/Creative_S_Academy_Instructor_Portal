@@ -1,9 +1,10 @@
-import { BookIcon, ChatIcon, HomeIcon, SendIcon, SettingsIcon, TrendingIcon, UserIcon } from "@/components/ui/Icons";
+import { BookIcon, ChatIcon, HomeIcon, MessagesIcon, SendIcon, SettingsIcon, TrendingIcon, UserIcon } from "@/components/ui/Icons";
 
 // Sidebar: only pages that exist.
 export const panelNav = [
   { label: "Dashboard", href: "/", icon: HomeIcon },
   { label: "My Batches", href: "/batches", icon: BookIcon },
+  { label: "Live chat", href: "/live-chat", icon: MessagesIcon },
   { label: "My Earnings", href: "/earnings", icon: TrendingIcon },
   { label: "Payout Requests", href: "/payouts", icon: SendIcon },
   { label: "My Profile", href: "/profile", icon: UserIcon },

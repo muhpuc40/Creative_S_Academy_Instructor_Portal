@@ -178,3 +178,114 @@ export const ImageIcon = (p: IconProps) => (
     <path d="m21 15-5-5L5 21" />
   </svg>
 );
+
+export const ChevronDownIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+
+export const PlayIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="m10 8 6 4-6 4V8Z" />
+  </svg>
+);
+
+export const SearchIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.3-4.3" />
+  </svg>
+);
+
+export const TrashIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+  </svg>
+);
+
+/** Filled star (ratings). */
+export const StarIcon = (p: IconProps) => (
+  <svg {...base} fill="currentColor" stroke="none" {...p}>
+    <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
+  </svg>
+);
+
+export const DownloadIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M12 4v12M7 11l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+  </svg>
+);
+
+/** A pencil (exams). */
+export const PencilIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+  </svg>
+);
+
+/** Two speech bubbles: Live chat */
+export const MessagesIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2zM18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" />
+  </svg>
+);
+
+export const PinIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M12 17v5M9 10.8V4h6v6.8a2 2 0 0 0 1.1 1.8l1.8.9A2 2 0 0 1 19 15.2V17H5v-1.8a2 2 0 0 1 1.1-1.7l1.8-.9A2 2 0 0 0 9 10.8zM8 4h8" />
+  </svg>
+);
+
+export const BellOffIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M8.7 3A6 6 0 0 1 18 8c0 2.3.4 4 1 5.3M17 17H3s3-2 3-9c0-.6.1-1.2.3-1.7M10.3 21a2 2 0 0 0 3.4 0M2 2l20 20" />
+  </svg>
+);
+
+export const SmileIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" />
+  </svg>
+);
+
+export const PaperclipIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5" />
+  </svg>
+);
+
+export const MicIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3" />
+  </svg>
+);
+
+export const PauseIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M8 5v14M16 5v14" strokeWidth={4} />
+  </svg>
+);
+
+/** An arrow that turns right: a forwarded message */
+export const ForwardIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="m15 17 5-5-5-5M4 18v-2a4 4 0 0 1 4-4h12" />
+  </svg>
+);
+
+export const InfoIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 16v-4M12 8h.01" />
+  </svg>
+);
+
+/** Settings of one page */
+export const SlidersIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />
+  </svg>
+);

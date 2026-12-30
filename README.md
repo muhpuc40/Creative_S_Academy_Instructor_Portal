@@ -6,6 +6,7 @@ The private panel for Creative S Academy instructors: people who teach the acade
 - **Batches:** every batch they lead, teach or grade in, with its class schedule, exams, assignments, students (names only) and instructor fund.
 - **Live classes:** start their own class from the panel and take its attendance.
 - **Grading:** open students' answers, give marks and feedback, and mark who was absent. An admin publishes the exam results.
+- **Live chat:** the academy's groups they are in: messages, files, voice, reactions, and tools for group admins.
 - **Earnings:** their share of every batch fund settlement, on hold first, then available.
 - **Payouts:** ask for their available balance in multiples of ৳100, cancel a waiting request, and see what has been paid.
 - **Profile:** personal and professional details, ID and where payouts are sent.

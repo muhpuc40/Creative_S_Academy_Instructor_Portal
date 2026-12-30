@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
+import { UnreadChats } from "@/components/chat/UnreadChats";
 import { CloseIcon } from "@/components/ui/Icons";
 import { LogoutButton } from "./LogoutButton";
 import { activeNavItem, panelNav } from "@/config/nav";
@@ -78,6 +79,7 @@ function NavLinks({ activeHref, onClose }: { activeHref: string | null; onClose:
               )}
             >
               <Icon className="size-5" /> {item.label}
+              {item.href === "/live-chat" && <UnreadChats active={isActive} />}
             </Link>
           </li>
         );
